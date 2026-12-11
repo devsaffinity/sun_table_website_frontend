@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-ink: #0f0f0e;
+  --color-bg: #121211;
+  --color-panel: #161614;
+  --color-card: #1b1a18;
+  --color-card-2: #22211e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-fg: #f3f1ec;
+  --color-muted: #a19d95;
+  --color-subtle: #6f6b64;
+  --color-sun: #ffd21f;
+  --color-sun-2: #ffb800;
+  --color-sun-ink: #1a1400;
+  --color-leaf: #5bd06a;
+  --color-sky: #3b8bff;
+  --color-danger: #ff6b5b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-sun: 0 10px 30px -10px rgb(255 190 0 / 0.55);
+  --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(255 210 31 / 0.35);
+}
+
+/* thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.btn-sun {
+  background: linear-gradient(90deg, #ffd84d 0%, #ffc61a 55%, #ffb300 100%);
+  color: var(--color-sun-ink);
+  box-shadow: var(--shadow-sun), inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.03) 0%, rgb(255 255 255 / 0.07) 50%, rgb(255 255 255 / 0.03) 100%);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+.glass {
+  background: rgb(24 23 21 / 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.map-light {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(1.05);
+}
+
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
