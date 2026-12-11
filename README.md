@@ -7,15 +7,6 @@ npm install
 npm run dev     # http://localhost:3000
 ```
 
-## Screens
-
-| Route | Design ref |
-| --- | --- |
-| `/sign-in`, `/sign-up`, `/forgot-password`, `/verify`, `/reset-password` | A1–A5 |
-| `/explore` | 01 location permission → 02 fallback → 03 explore → 04/05 details → 06 sun later → 07 cloudy → 08 no results |
-| `/favorites` | 09 |
-| `/settings` | 10 |
-
 ## Demo notes
 
 - Data is mocked in `src/lib/data.ts` (places, sun windows, areas). The clock is fixed at **14:30** to match the designs.
